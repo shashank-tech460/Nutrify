@@ -50,7 +50,7 @@ function Register() {
   function handleOtpVerification(event) {
     event.preventDefault();
 
-  fetch(`http://localhost:8000/register/verify-otp`, {
+  fetch(`${SERVER_BASE}/register/verify-otp`, {
       method: "POST",
       body: JSON.stringify({ ...userDetails, otp }),
       headers: {

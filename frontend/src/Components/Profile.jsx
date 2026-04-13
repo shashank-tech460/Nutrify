@@ -359,7 +359,7 @@ export default Profile;
     };
 
     console.log("Data to be sent:", physicalData);
-    fetch("http://localhost:8000/physical_info", {
+    fetch(`${SERVER_BASE}/physical_info`, {
       method: "POST",
       headers: {
         "Authorization": `Bearer ${loggedData.loggedUser.token}`,
