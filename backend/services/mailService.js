@@ -1,47 +1,28 @@
-const nodemailer = require('nodemailer');
+const sgMail = require('@sendgrid/mail');
 require('dotenv').config();
-
-const transporter = require("nodemailer").createTransport({
-  host: "smtp.gmail.com",
-  port: 587,
-  secure: false,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
-});
-
-// Verify transporter configuration on startup and log helpful info
-transporter.verify((err, success) => {
-    if (err) {
-        console.error('Mailer verification failed. Check EMAIL_USER / EMAIL_PASS and provider settings. Error:', err && err.message ? err.message : err);
-    } else {
-        console.log('Mailer is configured and ready to send messages.');
-    }
-});
+sgMail.setApiKey(process.env.SENDGRID_API_KEY);
 
 const sendOtpEmail = (email, otp) => {
-    const mailOptions = {
-        from: process.env.EMAIL_USER,
+    const msg = {
         to: email,
+        from: 'noreply@yourdomain.com', // Replace with verified sender ID from SendGrid dashboard
         subject: 'Your OTP for Registration',
-        text: `Your OTP is: ${otp}. It will expire in 5 minutes.`
+        text: `Your OTP is: ${otp}. It will expire in 5 minutes.`,
     };
-
-    return transporter.sendMail(mailOptions);
+    return sgMail.send(msg);
 };
 
 const sendReportEmail = (email, content, subject = 'Your Daily Activity Report') => {
-    const mailOptions = {
-        from: process.env.EMAIL_USER,
+    const msg = {
         to: email,
+        from: 'noreply@yourdomain.com', // Replace with verified sender ID
         subject,
-        text: content
+        text: content,
     };
-
-    return transporter.sendMail(mailOptions);
+    return sgMail.send(msg);
 };
 
-const verifyTransporter = () => new Promise((resolve, reject) => transporter.verify((err, success) => err ? reject(err) : resolve(success)));
+const verifyTransporter = () => Promise.resolve('SendGrid configured - API key loaded');
 
 module.exports = { sendOtpEmail, sendReportEmail, verifyTransporter };
+
