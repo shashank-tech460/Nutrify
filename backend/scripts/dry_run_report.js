@@ -19,7 +19,7 @@ const generateDailyReport = require(path.join(__dirname, '..', 'Controllers', 'r
 
 (async () => {
   try {
-    const MONGO = process.env.MONGOURI || 'mongodb://localhost:27017/nutrify';
+    const MONGO = process.env.MONGO_URI || 'mongodb://localhost:27017/nutrify';
     console.log('Connecting to DB at', MONGO);
     await mongoose.connect(MONGO, { useNewUrlParser: true, useUnifiedTopology: true });
     console.log('DB connected');

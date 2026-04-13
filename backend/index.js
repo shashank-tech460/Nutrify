@@ -26,7 +26,7 @@ const sendOtpEmail = require("./services/mailService.js")
 const authRoutes = require('./routes/auth');
 
 // Database connection
-mongoose.connect(process.env.MONGOURI)
+mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log("Database connection successful"))
   .catch((err) => console.log(err));
 
